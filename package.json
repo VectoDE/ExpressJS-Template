@@ -122,6 +122,6 @@
   },
   "optionalDependencies": {
     "oracledb": "^26.0.0",
-    "tedious": "^20.3.9"
+    "tedious": "^20.4.1"
   }
 }
