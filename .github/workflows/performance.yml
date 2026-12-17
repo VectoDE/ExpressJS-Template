@@ -22,6 +22,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels the older runs of it. Runs on main, on a schedule or started by hand each get
+# their own group and always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   load-test:
     name: Load test every endpoint
@@ -30,7 +36,7 @@ jobs:
     # Shared runners vary in speed: on pull requests the result is a hint, the weekly run is the reference.
     continue-on-error: ${{ github.event_name == 'pull_request' }}
     steps:
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
