@@ -80,7 +80,7 @@ const consumeRefreshToken = async (token) => {
     if (rotated) {
       logger.warn(
         'Refresh token reuse detected for user %s, revoking all refresh tokens',
-        String(payload.sub).replaceAll(/[\r\n]/g, ' '),
+        String(payload.sub).replaceAll(/[\r\n]/g, ' ')
       );
       await revokeAllForUser(payload.sub);
       error.reuseDetectedFor = payload.sub;
