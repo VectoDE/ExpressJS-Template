@@ -4,13 +4,13 @@
 # SPDX-License-Identifier: MIT
 
 # Base image pinned by digest (node 26.10.0 on Alpine 3.24) in both stages, so Dependabot can propose updates.
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS deps
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 # No install scripts, no dev dependencies, exact versions from the lockfile.
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
 
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS runtime
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS runtime
 ENV NODE_ENV=production \
     PORT=8080 \
     NPM_CONFIG_UPDATE_NOTIFIER=false
