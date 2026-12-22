@@ -13,6 +13,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const supertest = require('supertest');
 const fixtures = require('../tests/e2e/fixtures');
 
 const ROOT = path.join(__dirname, '..');
@@ -24,25 +25,13 @@ const DEFAULT_LOCALE = 'en';
 const GUEST_PAGES = ['/', '/security', '/privacy', '/imprint', '/login', '/register', '/forgot-password'];
 const ADMIN_PAGES = ['/dashboard', '/admin/users'];
 
-// A tiny cookie jar: the app only needs the session cookie between requests.
-const client = (base) => {
-  const cookies = new Map();
-  const request = async (pathname, { method = 'GET', form, locale } = {}) => {
-    const headers = { 'accept-language': locale || DEFAULT_LOCALE };
-    if (cookies.size) headers.cookie = [...cookies].map(([name, value]) => `${name}=${value}`).join('; ');
-    if (form) headers['content-type'] = 'application/x-www-form-urlencoded';
-    const response = await fetch(new URL(pathname, base), {
-      method,
-      headers,
-      body: form ? new URLSearchParams(form).toString() : undefined,
-      redirect: 'manual',
-    });
-    response.headers.getSetCookie().forEach((line) => {
-      const [pair] = line.split(';');
-      const index = pair.indexOf('=');
-      cookies.set(pair.slice(0, index), pair.slice(index + 1));
-    });
-    return response;
+// A supertest agent keeps the session cookie between requests, so no HTTP server or cookie jar is needed.
+const client = (app) => {
+  const agent = supertest.agent(app);
+  const request = (pathname, { method = 'GET', form, locale } = {}) => {
+    let req = agent[method.toLowerCase()](pathname).set('accept-language', locale || DEFAULT_LOCALE);
+    if (form) req = req.type('form').send(form);
+    return req.redirects(0);
   };
   return { request };
 };
@@ -50,12 +39,12 @@ const client = (base) => {
 const csrfFrom = (html) => /name="_csrf" value="([^"]+)"/.exec(html)?.[1];
 
 const signIn = async (session, email) => {
-  const form = await (await session.request('/login')).text();
+  const form = (await session.request('/login')).text;
   const response = await session.request('/login', {
     method: 'POST',
     form: { _csrf: csrfFrom(form), email, password: fixtures.password },
   });
-  if (response.status !== 302 || response.headers.get('location') !== '/dashboard') {
+  if (response.status !== 302 || response.headers.location !== '/dashboard') {
     throw new Error(`Sign-in as ${email} failed with ${response.status}`);
   }
 };
@@ -127,13 +116,10 @@ const main = async () => {
   await db.connect();
   await seed({ password: fixtures.password });
   const app = require('../src/app');
-  const server = app.listen(0, '127.0.0.1');
-  await new Promise((resolve) => server.once('listening', resolve));
-  const base = `http://127.0.0.1:${server.address().port}`;
 
   try {
     fs.rmSync(OUT, { recursive: true, force: true });
-    const admin = client(base);
+    const admin = client(app);
     await signIn(admin, fixtures.admin);
     // Every demo account gets its detail page, so each link of the user list leads somewhere.
     const { results } = await db.users.list({}, { limit: 1000 });
@@ -155,14 +141,14 @@ const main = async () => {
     const exportPage = async (as, page, locale) => {
       const response = await as.request(page, { locale });
       if (response.status !== 200) throw new Error(`${page} answered ${response.status}`);
-      save(page, locale, await response.text(), exported);
+      save(page, locale, response.text, exported);
     };
     const exportLocale = async (locale) => {
-      const guest = client(base);
+      const guest = client(app);
       await inSequence(guestPages, (page) => exportPage(guest, page, locale));
       // The missing page doubles as the 404 page of GitHub Pages (only the default language can be served).
       const missing = await guest.request('/this-page-does-not-exist', { locale });
-      const notFound = rewrite(await missing.text(), locale, exported);
+      const notFound = rewrite(missing.text, locale, exported);
       write(path.join(OUT, locale === DEFAULT_LOCALE ? '404.html' : `${locale}/404.html`), notFound);
 
       // Switching the language leaves a confirmation for the next page; fetching that page once uses it up.
@@ -178,7 +164,6 @@ const main = async () => {
     write(path.join(OUT, '.nojekyll'), '');
     process.stdout.write(`Preview written to ${path.relative(ROOT, OUT)} for ${BASE}\n`);
   } finally {
-    server.close();
     await db.disconnect();
   }
 };
