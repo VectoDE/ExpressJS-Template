@@ -4,7 +4,7 @@ Blocker: pushing `.github/workflows/issue-checklist-guard.yml` via the GitHub Ap
 
 Rule: no closed issue may contain unchecked task-list items; the guard reopens such issues with a comment listing the open items, on close and in a daily sweep.
 
-````yaml
+```yaml
 name: Issue Checklist Guard
 
 # Rule: no closed issue may contain unchecked task-list items.
@@ -16,7 +16,7 @@ on:
   issues:
     types: [closed]
   schedule:
-    - cron: '17 5 * * *'
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -123,4 +123,4 @@ jobs:
 
           print(f"Done. Reopened {reopened} issue(s).")
           PY
-````
+```
