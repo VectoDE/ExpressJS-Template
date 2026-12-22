@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Removed the npm overrides that upstream no longer needs: undici, ws, cross-spawn, mongodb, semver (including
+  the nested @babel and make-dir entries) and hyperid/uuid now that autocannon 9 uses a fixed uuid.
+  `npm audit` and OSV-Scanner stay clean. The glob, minimatch and js-yaml overrides remain because their
+  consumers still resolve vulnerable versions.
+
 ## [4.1.2] - 2026-12-22
 
 ### Security
