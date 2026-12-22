@@ -20,7 +20,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - The GitHub release notes start with the changelog section of the released version (what changes, breaking
-  changes, migration), followed by the pull requests grouped by label, instead of the pull request list alone.
+  changes, migration) and then list the pull requests grouped by label; before, they were only the pull request
+  list and a link to the changelog.
 
 ## [4.1.1] - 2026-10-13
 
