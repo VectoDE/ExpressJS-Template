@@ -4,11 +4,18 @@
 
 # Second step of a release (docs/deployment.md#releases): after the version pull request is merged, this creates the
 # version tag for the version in package.json on main, signs it with the release key and starts the release workflow
-# for it. The key is a secret of the environment "release", which only main can use; the public half is in
-# .github/allowed_signers, so the tag shows as verified and the release workflow checks the signature.
+# for it. It runs by itself on a push to main that touches package.json or CHANGELOG.md and skips when the tag already
+# exists; it can also be started by hand for a retry. The key is a secret of the environment "release", which only
+# main can use; the public half is in .github/allowed_signers, so the tag shows as verified and the release workflow
+# checks the signature.
 name: Tag release
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - CHANGELOG.md
   workflow_dispatch:
 
 permissions:
@@ -40,6 +47,7 @@ jobs:
         env:
           SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           version="$(node -p "require('./package.json').version")"
           tag="v$version"
@@ -48,6 +56,11 @@ jobs:
             exit 1
           fi
           if git rev-parse --verify --quiet "refs/tags/$tag" > /dev/null; then
+            if [ "$EVENT_NAME" = "push" ]; then
+              echo "$tag exists already; nothing to release."
+              echo "### $tag exists already, no release started" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             echo "::error::$tag exists already. Merge a pull request with the next version first."
             exit 1
           fi

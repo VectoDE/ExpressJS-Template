@@ -113,10 +113,13 @@ steps:
 
 1. A pull request sets the new `version` with `npm version 4.1.0 --no-git-tag-version` and moves the
    "Unreleased" entries of [CHANGELOG.md](../CHANGELOG.md) under the new version.
-2. After the merge, start the workflow **Tag release** on `main` (Actions tab, or
-   `gh workflow run tag.yml --ref main`). It creates the tag `v<version>` with the changelog section as its message,
-   signs it with the release key and starts the release workflow for it. The key is a secret of the GitHub
-   environment `release`, which only `main` can use; nobody keeps a copy.
+2. After the merge, the workflow **Tag release** runs by itself on the push to `main` (it watches `package.json`
+   and `CHANGELOG.md`; a manual start, `gh workflow run tag.yml --ref main`, is only needed for a retry). It
+   creates the tag `v<version>` with the changelog section as its message, signs it with the release key and
+   starts the release workflow for it. When the tag already exists it stops without starting a release. The key
+   is a secret of the GitHub environment `release`, which only `main` can use; nobody keeps a copy.
+3. If the release workflow fails after the tag was pushed, re-run **Release** for that tag; **Tag release**
+   skips existing tags and cannot retry it.
 
 `.github/workflows/release.yml` then checks that the tag is signed with the release key, is on `main` and matches
 `package.json`, runs
