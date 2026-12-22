@@ -7,10 +7,11 @@
  * The adapters count atomically, so parallel requests cannot undercount.
  */
 class DatabaseRateLimitStore {
+  localKeys = false;
+
   constructor({ db, prefix }) {
     this.db = db;
     this.prefix = prefix;
-    this.localKeys = false;
   }
 
   init(options) {
