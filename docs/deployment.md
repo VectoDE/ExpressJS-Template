@@ -77,6 +77,8 @@ Set `DATABASE_URL`, see [configuration](configuration.md#database). For any serv
   The image contains the script: `docker run --rm --env-file .env expressjs-template node scripts/migrate.js`.
 - Use TLS for connections across networks (`mongodb+srv://`, `?tls=true`, `?sslmode=require`, `?ssl=true` or
   `?encrypt=true`, depending on the driver).
+- To move existing data to another database (MongoDB to SQL or back), run `npm run copy-database` with
+  `SOURCE_DATABASE_URL` and `TARGET_DATABASE_URL`, see [upgrading](upgrading.md).
 - Back up regularly and encrypt the backups.
 
 SQLite fits a single instance with a persistent volume. With several instances behind a load balancer, use a
