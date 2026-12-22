@@ -17,6 +17,12 @@ All notable changes to this project are documented here. The format follows
 - glob 14.0.6 and minimatch 11.0.9 replace the older copies through npm overrides (GHSA-3g3m-2fjr-6pw4,
   GHSA-g3hv-75wg-m249), also the glob 11.1.0 that swagger-jsdoc pins.
 
+### Changed
+
+- The GitHub release notes start with the changelog section of the released version (what changes, breaking
+  changes, migration) and then list the pull requests grouped by label; before, they were only the pull request
+  list and a link to the changelog.
+
 ## [4.1.1] - 2026-10-13
 
 Repository maintenance only; the application is unchanged.
