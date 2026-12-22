@@ -13,12 +13,17 @@ const { oneLine } = require('../../src/utils/redact');
 const { newId, isId } = require('../../src/utils/id');
 const { fields } = require('../../src/validations/custom.validation');
 
-// fast-check 5 is ESM-only. The dynamic import loads it from this CommonJS test when Node runs Jest with
-// --experimental-vm-modules, and it keeps working with the CommonJS build of fast-check 4.
+// fast-check 4 is CommonJS, fast-check 5 only ships ESM. The require keeps 4 working, the dynamic import (with
+// Jest's --experimental-vm-modules) loads 5.
 let fc;
+try {
+  fc = require('fast-check');
+} catch {
+  // fast-check 5 is imported in beforeAll.
+}
 let anyText;
 beforeAll(async () => {
-  fc = await import('fast-check');
+  fc = fc || (await import('fast-check'));
   anyText = fc.string({ unit: 'binary', maxLength: 300 });
 });
 const KNOWN_PAGES = new Set(
