@@ -4,7 +4,6 @@
 
 // Property-based tests: random input against invariants, so the parsers and encoders that face user input are
 // fuzzed on every test run. A failure prints the smallest input that breaks the property.
-const fc = require('fast-check');
 const safeRedirect = require('../../src/utils/safeRedirect');
 const { clean } = require('../../src/middlewares/sanitize');
 const { likePattern } = require('../../src/db/sql');
@@ -14,7 +13,14 @@ const { oneLine } = require('../../src/utils/redact');
 const { newId, isId } = require('../../src/utils/id');
 const { fields } = require('../../src/validations/custom.validation');
 
-const anyText = fc.string({ unit: 'binary', maxLength: 300 });
+// fast-check 5 is ESM-only. The dynamic import loads it from this CommonJS test when Node runs Jest with
+// --experimental-vm-modules, and it keeps working with the CommonJS build of fast-check 4.
+let fc;
+let anyText;
+beforeAll(async () => {
+  fc = await import('fast-check');
+  anyText = fc.string({ unit: 'binary', maxLength: 300 });
+});
 const KNOWN_PAGES = new Set(
   [
     '',
