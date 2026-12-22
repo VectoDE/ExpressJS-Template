@@ -21,8 +21,11 @@ on:
 permissions:
   contents: read
 
+# Every run gets its own group: concurrency keeps only one pending run per group, so a shared group would drop a
+# version bump when several arrive at once. The tag check below makes the runs idempotent. Manual retries share one
+# group so two retries never sign the same tag at the same time.
 concurrency:
-  group: tag-release
+  group: tag-release-${{ github.event_name == 'push' && github.run_id || 'manual' }}
   cancel-in-progress: false
 
 jobs:
