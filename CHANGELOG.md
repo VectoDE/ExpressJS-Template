@@ -13,6 +13,9 @@ All notable changes to this project are documented here. The format follows
   consumers still resolve vulnerable versions.
 - The Jest scripts run with `--experimental-vm-modules`, so the ESM-only fast-check 5 can be imported from the
   CommonJS property tests.
+- Dependency and performance checks fail on every finding: `npm audit` and the dependency review use the lowest
+  severity, and a failing load test on a pull request is no longer allowed to pass the check. Dependabot no longer
+  suppresses major Docker updates either; they are handled by hand.
 
 ## [4.1.2] - 2026-12-22
 

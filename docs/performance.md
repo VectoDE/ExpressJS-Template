@@ -21,8 +21,8 @@ PERF_ONLY=auth npm run test:perf     # only endpoints whose name contains "auth"
 ```
 
 The GitHub workflow `Performance` runs weekly, on demand and on pull requests that touch `src/`. Shared
-runners vary in speed, so on pull requests a missed budget is reported but does not block the merge.
-The report is attached to the run summary.
+runners vary in speed, but a missed budget fails the check on every run, pull requests included; the weekly
+run is only the reference for trends. The report is attached to the run summary.
 
 ## Budgets
 

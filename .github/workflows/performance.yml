@@ -33,8 +33,6 @@ jobs:
     name: Load test every endpoint
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Shared runners vary in speed: on pull requests the result is a hint, the weekly run is the reference.
-    continue-on-error: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:

@@ -213,7 +213,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm audit --audit-level=moderate
+      - run: npm audit --audit-level=low
       - run: npm audit signatures
       - name: License allow-list and up-to-date third-party notices
         run: |

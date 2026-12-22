@@ -14,7 +14,7 @@
     "test": "cross-env NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "test:coverage": "cross-env NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage",
     "test:perf": "cross-env NODE_ENV=test node tests/performance/run.js",
-    "audit": "npm audit --audit-level=moderate",
+    "audit": "npm audit --audit-level=low",
     "licenses": "node scripts/check-licenses.js --write",
     "check": "npm run lint && npm run format:check && npm test && npm run audit",
     "setup": "node scripts/setup.js",
