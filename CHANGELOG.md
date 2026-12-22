@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
   the nested @babel and make-dir entries) and hyperid/uuid now that autocannon 9 uses a fixed uuid.
   `npm audit` and OSV-Scanner stay clean. The glob, minimatch and js-yaml overrides remain because their
   consumers still resolve vulnerable versions.
+- The Jest scripts run with `--experimental-vm-modules`, so the ESM-only fast-check 5 can be imported from the
+  CommonJS property tests.
 
 ## [4.1.2] - 2026-12-22
 
