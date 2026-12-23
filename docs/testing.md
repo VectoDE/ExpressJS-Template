@@ -95,7 +95,7 @@ CSS files through Prettier. After changing the hook configuration in `package.js
 
 ## CI
 
-`.github/workflows/ci.yml` runs lint and format check, the Jest tests on Node.js 22 and 24 with coverage, the
+`.github/workflows/ci.yml` runs lint and format check, the Jest tests on Node.js 22, 24 and 26 with coverage, the
 browser tests (job "Browser tests", report uploaded on failure), the dependency and license audit and a Docker
 build. The job "Database" repeats the Jest tests against MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server and
 Oracle in service containers and checks that a resource made with `npm run generate` works on each.
