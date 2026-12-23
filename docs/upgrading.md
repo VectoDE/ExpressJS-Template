@@ -72,7 +72,7 @@ codebases with the same number, the next version is 3.0.0.
 
 ### Requirements
 
-- Node.js 22.12 or newer (24 recommended)
+- Node.js 22.12 or newer (26 recommended, the version in `.nvmrc`)
 - MongoDB 6.0 or newer (driver 7)
 
 ### Breaking changes
