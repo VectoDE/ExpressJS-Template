@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows
   suppresses major Docker updates either; they are handled by hand.
 - A merged version bump releases by itself: the Tag release workflow runs on the push to main and skips when the
   tag already exists.
+- README and CONTRIBUTING link to the wiki and Discussions.
 
 ## [4.1.2] - 2026-12-22
 

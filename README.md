@@ -120,6 +120,10 @@ The layers and the request flow are described in [docs/architecture.md](docs/arc
 | [Upgrading](docs/upgrading.md)                                  | Breaking changes in 4.0 and 3.0                 |
 | [Changelog](CHANGELOG.md)                                       | Release history                                 |
 
+The [wiki](https://github.com/VectoDE/ExpressJS-Template/wiki) has short pages on getting started, configuration,
+deployment, testing and the FAQ; questions and ideas go to
+[Discussions](https://github.com/VectoDE/ExpressJS-Template/discussions).
+
 ## Live demo on Cloudflare
 
 The repository can run as a public demo on Cloudflare Workers Free with a D1 database. It is the same Express app;

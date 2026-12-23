@@ -5,6 +5,8 @@ Thanks for helping. Bug reports, fixes and documentation improvements are welcom
 ## Before you start
 
 - Security problems go through the [security policy](SECURITY.md), not through issues.
+- Questions and ideas go to [Discussions](https://github.com/VectoDE/ExpressJS-Template/discussions); the
+  [wiki](https://github.com/VectoDE/ExpressJS-Template/wiki) has the short guides.
 - For larger changes, open an issue first so we can agree on the approach.
 
 ## Setup
