@@ -117,7 +117,7 @@
     "*.{json,md,yml,yaml,css}": "prettier --write --ignore-unknown"
   },
   "optionalDependencies": {
-    "oracledb": "^26.1.0",
+    "oracledb": "^26.2.0",
     "tedious": "^20.4.4"
   }
 }
