@@ -104,7 +104,7 @@
       "js-yaml": "^4.1.1"
     },
     "glob": "^14.0.6",
-    "minimatch": "^11.0.13"
+    "minimatch": "^11.0.31"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
